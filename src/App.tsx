@@ -1,0 +1,106 @@
+import { useMemo, useState } from "react";
+import { ALL_SKILLS, PROFILE, PROJECTS } from "./config/projects";
+import ProjectCard from "./components/ProjectCard";
+import StatusMonitor from "./components/StatusMonitor";
+import ThemeToggle from "./components/ThemeToggle";
+
+export default function App() {
+  const [activeSkill, setActiveSkill] = useState<string | null>(null);
+
+  const visible = useMemo(
+    () => (activeSkill ? PROJECTS.filter((p) => p.skills.includes(activeSkill)) : PROJECTS),
+    [activeSkill],
+  );
+
+  return (
+    <>
+      <header className="topbar">
+        <span className="brand">{PROFILE.name}</span>
+        <nav aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#status">Status</a>
+        </nav>
+        <ThemeToggle />
+      </header>
+
+      <main>
+        <section className="hero">
+          <p className="eyebrow">CV &amp; Portfolio Hub</p>
+          <h1>{PROFILE.name}</h1>
+          <p className="lead">{PROFILE.headline}</p>
+          <p className="muted">
+            Public, verifiable proof of my CV skills: every project below is deployed, tested in CI and monitored
+            live.
+          </p>
+          <div className="card-actions">
+            <a className="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+              GitHub Profile
+            </a>
+            <a className="btn btn-ghost" href="#status">
+              Live Status
+            </a>
+          </div>
+        </section>
+
+        <section id="projects" className="section" aria-labelledby="projects-title">
+          <div className="section-head">
+            <h2 id="projects-title">Projects</h2>
+          </div>
+
+          <div className="pills" role="group" aria-label="Filter projects by skill">
+            <button
+              type="button"
+              className={`pill${activeSkill === null ? " pill-active" : ""}`}
+              aria-pressed={activeSkill === null}
+              onClick={() => setActiveSkill(null)}
+            >
+              All
+            </button>
+            {ALL_SKILLS.map((skill) => (
+              <button
+                key={skill}
+                type="button"
+                className={`pill${activeSkill === skill ? " pill-active" : ""}`}
+                aria-pressed={activeSkill === skill}
+                onClick={() => setActiveSkill(activeSkill === skill ? null : skill)}
+              >
+                {skill}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid">
+            {visible.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
+        </section>
+
+        <section id="delivery" className="section" aria-labelledby="delivery-title">
+          <h2 id="delivery-title">Enterprise &amp; Client Delivery</h2>
+          <div className="card">
+            <p>
+              <strong>Telecom enterprise support:</strong> Java and Angular change requests (CR) and keep-the-lights-on
+              (KTLO) support for a production telecom platform, covering incident triage, fixes and release
+              coordination.
+            </p>
+            <p>
+              <strong>Private client delivery:</strong> end-to-end delivery of e-commerce platforms for private clients.
+              Source code and client details are confidential and not published here.
+            </p>
+          </div>
+        </section>
+
+        <StatusMonitor projects={PROJECTS} />
+      </main>
+
+      <footer className="footer muted">
+        <span>&copy; {new Date().getFullYear()} {PROFILE.name}</span>
+        <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </footer>
+    </>
+  );
+}
