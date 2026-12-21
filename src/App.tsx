@@ -79,16 +79,38 @@ export default function App() {
 
         <section id="delivery" className="section" aria-labelledby="delivery-title">
           <h2 id="delivery-title">Enterprise &amp; Client Delivery</h2>
-          <div className="card">
-            <p>
-              <strong>Telecom enterprise support:</strong> Java and Angular change requests (CR) and keep-the-lights-on
-              (KTLO) support for a production telecom platform, covering incident triage, fixes and release
-              coordination.
-            </p>
-            <p>
-              <strong>Private client delivery:</strong> end-to-end delivery of e-commerce platforms for private clients.
-              Source code and client details are confidential and not published here.
-            </p>
+          <div className="grid">
+            <article className="card">
+              <h3>Telecom Enterprise Support</h3>
+              <p className="muted">
+                Java and Angular change requests (CR) and keep-the-lights-on (KTLO) support for a production telecom
+                platform, covering incident triage, defect resolution, and release coordination.
+              </p>
+            </article>
+            <article className="card">
+              <h3>Mobile Accessories E-Commerce</h3>
+              <p className="muted">
+                End-to-end production e-commerce platform (private repository) covering storefront, catalog and order
+                workflows, payment/API integrations, custom domain/DNS configuration, and ongoing support.
+              </p>
+              <div className="card-actions">
+                <a
+                  className="btn"
+                  href="https://nextlevelmobile01.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit Live Store
+                </a>
+              </div>
+            </article>
+            <article className="card">
+              <h3>Floral E-Commerce Platform</h3>
+              <p className="muted">
+                End-to-end floral e-commerce storefront and order management delivery for a private client (private
+                repository; domain launch pending).
+              </p>
+            </article>
           </div>
         </section>
 
