@@ -4,69 +4,97 @@ import ProjectCard from "./components/ProjectCard";
 import StatusMonitor from "./components/StatusMonitor";
 import ThemeToggle from "./components/ThemeToggle";
 
-export default function App() {
-  const [activeSkill, setActiveSkill] = useState<string | null>(null);
+const LIVE_FILTER = "__LIVE__";
 
-  const visible = useMemo(
-    () => (activeSkill ? PROJECTS.filter((p) => p.skills.includes(activeSkill)) : PROJECTS),
-    [activeSkill],
-  );
+export default function App() {
+  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+
+  const visible = useMemo(() => {
+    if (activeFilter === LIVE_FILTER) {
+      return PROJECTS.filter((p) => Boolean(p.demoUrl));
+    }
+    if (activeFilter) {
+      return PROJECTS.filter((p) => p.skills.includes(activeFilter));
+    }
+    return PROJECTS;
+  }, [activeFilter]);
 
   return (
     <>
       <header className="topbar">
-        <span className="brand">{PROFILE.name}</span>
-        <nav aria-label="Primary">
-          <a href="#projects">Projects</a>
-          <a href="#delivery">Delivery</a>
-          <a href="#status">Status</a>
-        </nav>
-        <ThemeToggle />
+        <div className="topbar-inner">
+          <a className="brand" href="#">
+            {PROFILE.name}
+          </a>
+          <nav aria-label="Primary">
+            <a href="#projects">Projects</a>
+            <a href="#delivery">Client Delivery</a>
+            <a href="#status">Status</a>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main>
         <section className="hero">
-          <p className="eyebrow">CV &amp; Portfolio Hub · Colombo, Sri Lanka</p>
+          <p className="eyebrow">Software Engineering &middot; DevOps &middot; ITSM &middot; Colombo, Sri Lanka</p>
           <h1>{PROFILE.name}</h1>
-          <p className="lead">{PROFILE.headline}</p>
-          <p className="muted">
-            BSc (Hons) Software Engineering (First Class) · Extended SE Intern @ Virtusa · AWS CLF-C02 &amp; JSM Admin
-            in progress. Every project below is deployed, tested in CI, and monitored live.
+          <p className="lead">
+            First-Class BSc (Hons) Software Engineering graduate &amp; Extended SE Intern at Virtusa. Building reliable
+            cloud deployments, workflow automation, and full-stack applications.
           </p>
-          <div className="card-actions">
-            <a className="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub Profile
+
+          <ul className="cred-list" aria-label="Highlights">
+            <li className="cred-item">BSc SE (First Class)</li>
+            <li className="cred-item">Virtusa (Java / Angular / ITSM)</li>
+            <li className="cred-item">AWS CLF-C02 (In Progress)</li>
+          </ul>
+
+          <div className="hero-actions">
+            <a className="btn" href="#projects">
+              Explore Projects &#8595;
+            </a>
+            <a className="btn btn-ghost" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+              GitHub Profile &#8599;
             </a>
             <a className="btn btn-ghost" href="mailto:vihangapalliyage@gmail.com">
               Email Me
-            </a>
-            <a className="btn btn-ghost" href="#status">
-              Live Status
             </a>
           </div>
         </section>
 
         <section id="projects" className="section" aria-labelledby="projects-title">
           <div className="section-head">
-            <h2 id="projects-title">Projects</h2>
+            <div>
+              <h2 id="projects-title">Featured Projects</h2>
+              <p className="muted">Click any live app to test it immediately, or inspect the source on GitHub.</p>
+            </div>
           </div>
 
-          <div className="pills" role="group" aria-label="Filter projects by skill">
+          <div className="pills" role="group" aria-label="Filter projects">
             <button
               type="button"
-              className={`pill${activeSkill === null ? " pill-active" : ""}`}
-              aria-pressed={activeSkill === null}
-              onClick={() => setActiveSkill(null)}
+              className={`pill${activeFilter === null ? " pill-active" : ""}`}
+              aria-pressed={activeFilter === null}
+              onClick={() => setActiveFilter(null)}
             >
-              All
+              All ({PROJECTS.length})
+            </button>
+            <button
+              type="button"
+              className={`pill${activeFilter === LIVE_FILTER ? " pill-active" : ""}`}
+              aria-pressed={activeFilter === LIVE_FILTER}
+              onClick={() => setActiveFilter(activeFilter === LIVE_FILTER ? null : LIVE_FILTER)}
+            >
+              Live Demos
             </button>
             {ALL_SKILLS.map((skill) => (
               <button
                 key={skill}
                 type="button"
-                className={`pill${activeSkill === skill ? " pill-active" : ""}`}
-                aria-pressed={activeSkill === skill}
-                onClick={() => setActiveSkill(activeSkill === skill ? null : skill)}
+                className={`pill${activeFilter === skill ? " pill-active" : ""}`}
+                aria-pressed={activeFilter === skill}
+                onClick={() => setActiveFilter(activeFilter === skill ? null : skill)}
               >
                 {skill}
               </button>
@@ -81,37 +109,59 @@ export default function App() {
         </section>
 
         <section id="delivery" className="section" aria-labelledby="delivery-title">
-          <h2 id="delivery-title">Enterprise &amp; Client Delivery</h2>
-          <div className="grid">
-            <article className="card">
-              <h3>Telecom Enterprise Support</h3>
+          <div className="section-head">
+            <div>
+              <h2 id="delivery-title">Enterprise &amp; Client Delivery</h2>
+              <p className="muted">Production systems and private client platforms delivered end-to-end.</p>
+            </div>
+          </div>
+
+          <div className="grid grid-2">
+            <article className="card delivery-card">
+              <div className="card-top">
+                <h3>Telecom Enterprise Operations</h3>
+                <span className="chip">Virtusa</span>
+              </div>
               <p className="muted">
-                Java and Angular change requests (CR) and keep-the-lights-on (KTLO) support for a production telecom
-                platform, covering incident triage, defect resolution, and release coordination.
+                Java and Angular change requests (CR), keep-the-lights-on (KTLO) maintenance, incident triage, and
+                REST/SOAP release validation.
               </p>
             </article>
-            <article className="card">
-              <h3>Mobile Accessories E-Commerce</h3>
+
+            <article className="card delivery-card">
+              <div className="card-top">
+                <h3>Next Level Mobile &mdash; E-Commerce</h3>
+                <span className="chip">Client Delivery</span>
+              </div>
               <p className="muted">
-                End-to-end production e-commerce platform (private repository) covering storefront, catalog and order
-                workflows, payment/API integrations, custom domain/DNS configuration, and ongoing support.
+                Production mobile-accessories storefront with catalog, order workflows, custom domain setup, and ongoing
+                cloud support.
               </p>
               <div className="card-actions">
-                <a
-                  className="btn"
-                  href="https://nextlevelmobile01.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit Live Store
+                <a className="btn" href="https://nextlevelmobile01.com" target="_blank" rel="noopener noreferrer">
+                  Visit Live Site &#8599;
                 </a>
               </div>
             </article>
-            <article className="card">
-              <h3>Floral E-Commerce Platform</h3>
+
+            <article className="card delivery-card">
+              <div className="card-top">
+                <h3>Serendib Trails &mdash; Tourism Portal</h3>
+                <span className="chip">Private Repo</span>
+              </div>
               <p className="muted">
-                End-to-end floral e-commerce storefront and order management delivery for a private client (private
-                repository; domain launch pending).
+                Sri Lanka private tour and chauffeur-guide booking platform built with Next.js, TypeScript, Firebase,
+                and interactive MapLibre itineraries.
+              </p>
+            </article>
+
+            <article className="card delivery-card">
+              <div className="card-top">
+                <h3>Floral E-Commerce Platform</h3>
+                <span className="chip">Domain Pending</span>
+              </div>
+              <p className="muted">
+                Custom floral storefront, product catalog, and order management platform delivered for a private client.
               </p>
             </article>
           </div>
@@ -121,10 +171,15 @@ export default function App() {
       </main>
 
       <footer className="footer muted">
-        <span>&copy; {new Date().getFullYear()} {PROFILE.name}</span>
-        <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+        <span>
+          &copy; {new Date().getFullYear()} {PROFILE.name} &middot; Colombo, Sri Lanka
+        </span>
+        <div className="footer-links">
+          <a href="mailto:vihangapalliyage@gmail.com">vihangapalliyage@gmail.com</a>
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
       </footer>
     </>
   );
