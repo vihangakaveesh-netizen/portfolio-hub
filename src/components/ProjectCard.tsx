@@ -30,6 +30,10 @@ export default function ProjectCard({ project }: Props) {
           <a className="btn" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
             Live Demo
           </a>
+        ) : project.kind === "cli" ? (
+          <span className="btn btn-disabled" aria-disabled="true" title="Run locally via CLI or Streamlit dashboard">
+            CLI &amp; Local Dashboard
+          </span>
         ) : (
           <span className="btn btn-disabled" aria-disabled="true" title="Set the VITE_*_DEMO_URL variable">
             Demo coming soon

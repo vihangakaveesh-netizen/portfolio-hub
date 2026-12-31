@@ -1,6 +1,8 @@
 export interface Project {
   id: string;
   name: string;
+  /** "web" (default) has a live URL and /health check; "cli" is a local pipeline/CLI tool. */
+  kind?: "web" | "cli";
   tagline: string;
   /** Technology stack badges. */
   stack: string[];

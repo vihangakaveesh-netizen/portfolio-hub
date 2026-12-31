@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Project, ServiceStatus } from "../types";
 
 const TIMEOUT_MS = 6000;
@@ -46,6 +46,7 @@ interface Props {
 }
 
 export default function StatusMonitor({ projects }: Props) {
+  const monitored = useMemo(() => projects.filter((p) => p.kind !== "cli"), [projects]);
   const [statuses, setStatuses] = useState<Record<string, ServiceStatus>>({});
   const [busy, setBusy] = useState(false);
   const runId = useRef(0);
@@ -53,17 +54,17 @@ export default function StatusMonitor({ projects }: Props) {
   const refresh = useCallback(async () => {
     const id = ++runId.current;
     setBusy(true);
-    setStatuses(Object.fromEntries(projects.map((p) => [p.id, CHECKING])));
+    setStatuses(Object.fromEntries(monitored.map((p) => [p.id, CHECKING])));
 
     const results = await Promise.all(
-      projects.map(async (p) => [p.id, await checkHealth(p.healthUrl)] as const),
+      monitored.map(async (p) => [p.id, await checkHealth(p.healthUrl)] as const),
     );
 
     // Ignore results from a superseded run.
     if (id !== runId.current) return;
     setStatuses(Object.fromEntries(results));
     setBusy(false);
-  }, [projects]);
+  }, [monitored]);
 
   useEffect(() => {
     void refresh();
@@ -88,7 +89,7 @@ export default function StatusMonitor({ projects }: Props) {
       </div>
 
       <ul className="status-list">
-        {projects.map((p) => {
+        {monitored.map((p) => {
           const s = statuses[p.id] ?? CHECKING;
           return (
             <li key={p.id} className="status-row">

@@ -21,7 +21,7 @@ There is no login. Open the site and:
 | 3 | Watch the status monitor badges: `UP`, `COLD-STARTING`, `OFFLINE`, `NOT-CONFIGURED` |
 | 4 | Open any project's demo or GitHub link from its card |
 
-Projects listed (from `src/config/projects.ts`): PM-Tool, WattWise, mini-job-board, fake-news-detection, cab-service-management, SmartAttentTest, news-portal-cms.
+Projects listed (from `src/config/projects.ts`): PM-Tool, WattWise, mini-job-board, fake-news-detection, cab-service-management, SmartAttentTest, news-portal-cms, business-scrapper (CLI & local Streamlit dashboard), tourism-portal (Serendib Trails).
 
 ## Architecture
 
@@ -38,6 +38,7 @@ flowchart LR
         CAB["cab-service /health"]
         SA["SmartAttend /health"]
         NP["news-portal-api /health"]
+        TP["tourism-portal /api/health"]
     end
     Vercel -->|serves dist/| Browser
     Config -->|bundled at build| Browser
@@ -48,6 +49,7 @@ flowchart LR
     Browser --> CAB
     Browser --> SA
     Browser --> NP
+    Browser --> TP
 ```
 
 ## Key Engineering Decisions & Trade-offs
@@ -79,6 +81,7 @@ This site has no API of its own. It reads the health endpoints of the other proj
 | cab-service-management | `/health` |
 | SmartAttentTest | `/health` |
 | news-portal-cms API | `/health` |
+| tourism-portal | `/api/health` |
 
 ## Deploy & CI
 
