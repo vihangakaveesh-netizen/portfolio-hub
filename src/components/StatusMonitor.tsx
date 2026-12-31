@@ -46,7 +46,7 @@ interface Props {
 }
 
 export default function StatusMonitor({ projects }: Props) {
-  const monitored = useMemo(() => projects.filter((p) => p.kind !== "cli"), [projects]);
+  const monitored = useMemo(() => projects.filter((p) => Boolean(p.healthUrl)), [projects]);
   const [statuses, setStatuses] = useState<Record<string, ServiceStatus>>({});
   const [busy, setBusy] = useState(false);
   const runId = useRef(0);
@@ -79,8 +79,8 @@ export default function StatusMonitor({ projects }: Props) {
         <div>
           <h2 id="status-title">Live Service Status</h2>
           <p className="muted">
-            Each service's <code>/health</code> endpoint is pinged from your browser (6s timeout). Free-tier hosts
-            may take up to a minute to wake up.
+            Each live service's <code>/health</code> endpoint is pinged from your browser (6s timeout). Free-tier
+            hosts may take up to a minute to wake up.
           </p>
         </div>
         <button type="button" className="btn" onClick={() => void refresh()} disabled={busy}>

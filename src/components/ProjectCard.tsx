@@ -35,8 +35,8 @@ export default function ProjectCard({ project }: Props) {
             CLI &amp; Local Dashboard
           </span>
         ) : (
-          <span className="btn btn-disabled" aria-disabled="true" title="Set the VITE_*_DEMO_URL variable">
-            Demo coming soon
+          <span className="btn btn-disabled" aria-disabled="true" title="Source & CI verified on GitHub">
+            CI Verified on GitHub
           </span>
         )}
       </div>
