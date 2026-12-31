@@ -26,16 +26,19 @@ export default function App() {
 
       <main>
         <section className="hero">
-          <p className="eyebrow">CV &amp; Portfolio Hub</p>
+          <p className="eyebrow">CV &amp; Portfolio Hub · Colombo, Sri Lanka</p>
           <h1>{PROFILE.name}</h1>
           <p className="lead">{PROFILE.headline}</p>
           <p className="muted">
-            Public, verifiable proof of my CV skills: every project below is deployed, tested in CI and monitored
-            live.
+            BSc (Hons) Software Engineering (First Class) · Extended SE Intern @ Virtusa · AWS CLF-C02 &amp; JSM Admin
+            in progress. Every project below is deployed, tested in CI, and monitored live.
           </p>
           <div className="card-actions">
             <a className="btn" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
               GitHub Profile
+            </a>
+            <a className="btn btn-ghost" href="mailto:vihangapalliyage@gmail.com">
+              Email Me
             </a>
             <a className="btn btn-ghost" href="#status">
               Live Status
