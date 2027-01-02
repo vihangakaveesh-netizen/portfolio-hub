@@ -1,9 +1,8 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import ProjectsArchive from "./components/ProjectsArchive";
-import ShowcaseGallery from "./components/ShowcaseGallery";
+import ShowcaseVideo from "./components/ShowcaseVideo";
 import {
   EXPERIENCE_STATS,
-  EXTRA_LIVE_APPS,
   FAQ_ITEMS,
   HERO_AVATARS,
   HERO_SERVICES,
@@ -61,7 +60,7 @@ export default function App() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const [sentNotice, setSentNotice] = useState(false);
-  const heroRef = useRef<HTMLElement | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onPopState = () => setView(viewFromPath());
@@ -97,21 +96,16 @@ export default function App() {
   }, [view]);
 
   useEffect(() => {
-    if (view !== "home") return;
-    const heroEl = heroRef.current;
-    if (!heroEl) return;
-
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reducedMotion) {
-      heroEl.style.setProperty("--hero-p", "0");
-      return;
-    }
+    const progressEl = progressRef.current;
+    if (!progressEl) return;
 
     let rafId = 0;
     const updateProgress = () => {
       rafId = 0;
-      const progress = Math.min(1, Math.max(0, window.scrollY / 260));
-      heroEl.style.setProperty("--hero-p", progress.toFixed(3));
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
 
     const onScroll = () => {
@@ -120,11 +114,22 @@ export default function App() {
 
     updateProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [view]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const navigate = (next: View, hash?: string) => {
     setMobileMenuOpen(false);
@@ -158,6 +163,7 @@ export default function App() {
     <div className="gloryn-shell">
       {/* TOP NAVIGATION BAR */}
       <header className="g-nav-wrap">
+        <div ref={progressRef} className="g-scroll-progress" aria-hidden="true" />
         <div className="g-container g-nav">
           <a
             href="/"
@@ -224,76 +230,145 @@ export default function App() {
             </a>
             <button
               type="button"
-              className="g-menu-toggle"
+              className={`g-hamburger${mobileMenuOpen ? " is-open" : ""}`}
               aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMobileMenuOpen((v) => !v)}
             >
-              {mobileMenuOpen ? "Close" : "Menu"}
+              <span className="hb-bar" />
+              <span className="hb-bar" />
+              <span className="hb-bar" />
             </button>
           </div>
         </div>
 
-        {mobileMenuOpen && (
-          <nav className="g-mobile-drawer" aria-label="Mobile navigation">
-            <a
-              href="/"
-              className={view === "home" ? "active" : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("home");
-              }}
-            >
-              Home
-            </a>
-            <a
-              href="/#about"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("home", "about");
-              }}
-            >
-              About
-            </a>
-            <a
-              href="/#work"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("home", "work");
-              }}
-            >
-              Work
-            </a>
-            <a
-              href="/projects"
-              className={view === "projects" ? "active" : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("projects");
-              }}
-            >
-              All Projects
-            </a>
-            <a
-              href="/#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("home", "contact");
-              }}
-            >
-              Contact
-            </a>
-          </nav>
-        )}
+        <div
+          id="mobile-nav-drawer"
+          className={`g-mobile-drawer${mobileMenuOpen ? " is-open" : ""}`}
+          aria-hidden={!mobileMenuOpen}
+        >
+          <div className="g-mobile-drawer-clip">
+            <nav className="g-mobile-drawer-inner" aria-label="Mobile navigation">
+              <a
+                href="/"
+                className={view === "home" ? "active" : undefined}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("home");
+                }}
+              >
+                <span className="drawer-num">01</span>
+                <span className="drawer-label">Home</span>
+                <span className="drawer-arrow" aria-hidden="true">
+                  &#8594;
+                </span>
+              </a>
+              <a
+                href="/#about"
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("home", "about");
+                }}
+              >
+                <span className="drawer-num">02</span>
+                <span className="drawer-label">About</span>
+                <span className="drawer-arrow" aria-hidden="true">
+                  &#8594;
+                </span>
+              </a>
+              <a
+                href="/#work"
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("home", "work");
+                }}
+              >
+                <span className="drawer-num">03</span>
+                <span className="drawer-label">Selected Work</span>
+                <span className="drawer-arrow" aria-hidden="true">
+                  &#8594;
+                </span>
+              </a>
+              <a
+                href="/projects"
+                className={view === "projects" ? "active" : undefined}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("projects");
+                }}
+              >
+                <span className="drawer-num">04</span>
+                <span className="drawer-label">All Projects</span>
+                <span className="drawer-arrow" aria-hidden="true">
+                  &#8594;
+                </span>
+              </a>
+              <a
+                href="/#contact"
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate("home", "contact");
+                }}
+              >
+                <span className="drawer-num">05</span>
+                <span className="drawer-label">Contact</span>
+                <span className="drawer-arrow" aria-hidden="true">
+                  &#8594;
+                </span>
+              </a>
+
+              <div className="drawer-foot">
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="g-outline-btn"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                >
+                  LinkedIn &#8599;
+                </a>
+                <a
+                  href="/#contact"
+                  className="g-pill-cta g-pill-cta-dark g-pill-sm"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("home", "contact");
+                  }}
+                >
+                  <span>Hire Me</span>
+                  <span className="g-lime-circle" aria-hidden="true">
+                    &#8594;
+                  </span>
+                </a>
+              </div>
+            </nav>
+          </div>
+        </div>
       </header>
 
+      {mobileMenuOpen && (
+        <div
+          className="g-nav-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
       <main>
+        <div key={view} className="g-view-enter">
         {view === "projects" ? (
           <ProjectsArchive onBackHome={() => navigate("home")} />
         ) : (
           <>
             {/* BAND 1: HERO (01/ INTRODUCTION) */}
-            <section ref={heroRef} className="g-band g-light g-hero">
+            <section className="g-band g-light g-hero">
               <div className="g-container">
                 <p className="g-eyebrow">01/ INTRODUCTION</p>
 
@@ -344,15 +419,29 @@ export default function App() {
                     </div>
                     <a
                       href="#work"
-                      className="scroll-badge"
+                      className="hero-orbit-badge"
+                      aria-label="Scroll to Selected Work"
                       onClick={(e) => {
                         e.preventDefault();
                         navigate("home", "work");
                       }}
                     >
-                      Scroll
-                      <br />
-                      Down
+                      <svg className="orbit-ring" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                          <path
+                            id="hero-orbit-path"
+                            d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                          />
+                        </defs>
+                        <text>
+                          <textPath href="#hero-orbit-path" startOffset="0%">
+                            SELECTED WORK &#8226; LIVE SYSTEMS &#8226;
+                          </textPath>
+                        </text>
+                      </svg>
+                      <span className="orbit-center" aria-hidden="true">
+                        &#8595;
+                      </span>
                     </a>
                   </div>
 
@@ -378,10 +467,21 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="hero-ticker" aria-label="Capabilities">
-                  {TICKER_ITEMS.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
+                <div className="hero-marquee" aria-label="Capabilities">
+                  <div className="hero-marquee-track">
+                    {[0, 1].map((dup) => (
+                      <div key={dup} className="hero-marquee-group" aria-hidden={dup === 1}>
+                        {TICKER_ITEMS.map((item) => (
+                          <span key={`${dup}-${item}`} className="marquee-item">
+                            <span className="marquee-star" aria-hidden="true">
+                              &#10022;
+                            </span>
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
@@ -571,7 +671,7 @@ export default function App() {
                     return (
                       <article
                         key={item.id}
-                        className={`expertise-row${mediaFirst ? " expertise-row-flip" : ""}`}
+                        className={`expertise-row reveal${mediaFirst ? " expertise-row-flip" : ""}`}
                       >
                         <div className="exp-row-copy">
                           <h3>
@@ -617,10 +717,11 @@ export default function App() {
                         </div>
 
                         <div className="exp-row-media">
-                          <ShowcaseGallery
-                            images={item.images}
-                            variant={item.stackVariant}
-                            aspectRatio={item.aspectRatio}
+                          <ShowcaseVideo
+                            title={item.title}
+                            videoWebm={item.videoWebm}
+                            poster={item.poster}
+                            reelLabel={item.reelLabel}
                           />
                         </div>
                       </article>
@@ -628,61 +729,18 @@ export default function App() {
                   })}
                 </div>
 
-                {/* Live Web Apps Row (Text-Only Cards) */}
-                <div className="extra-apps-grid">
-                  {EXTRA_LIVE_APPS.map((app) => (
-                    <article key={app.id} className="extra-app-card">
-                      <div className="extra-app-top">
-                        <span className="extra-app-num">{app.number}</span>
-                        <span className="extra-app-cat">{app.category}</span>
-                      </div>
-                      <h4>{app.title}</h4>
-                      <p>{app.description}</p>
-                      <div className="exp-tags">
-                        {app.tags.map((t) => (
-                          <span key={t} className="g-tag-pill">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="extra-app-foot">
-                        <a
-                          className="view-work-link"
-                          href={app.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>Open Demo</span>
-                          <span className="g-lime-circle" aria-hidden="true">
-                            &#8599;
-                          </span>
-                        </a>
-                        {app.caseStudyUrl && (
-                          <a
-                            className="g-outline-btn"
-                            href={app.caseStudyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Case Study &#8599;
-                          </a>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-
-                <div className="archive-strip">
+                <div className="archive-strip reveal">
                   <div>
-                    <strong>Want to inspect source code &amp; live service health?</strong>
-                    <p>View all 6 public repositories, stacks, and real-time /health checks.</p>
+                    <span className="archive-strip-pill">6 PUBLIC REPOSITORIES</span>
+                    <strong>Want to inspect source code, BA case study &amp; live service health?</strong>
+                    <p>Browse all 6 public repositories, full stacks, live demos, and real-time /health checks.</p>
                   </div>
                   <button
                     type="button"
-                    className="g-pill-cta g-pill-cta-dark"
+                    className="g-pill-cta g-pill-cta-light"
                     onClick={() => navigate("projects")}
                   >
-                    <span>All Public Projects</span>
+                    <span>Explore All Projects</span>
                     <span className="g-lime-circle" aria-hidden="true">
                       &#8594;
                     </span>
@@ -778,11 +836,15 @@ export default function App() {
                           onClick={() => setOpenFaq(isOpen ? null : idx)}
                         >
                           <span>{item.question}</span>
-                          <span className="faq-chevron" aria-hidden="true">
-                            {isOpen ? "\u2228" : "\u2227"}
+                          <span className={`faq-plus${isOpen ? " is-open" : ""}`} aria-hidden="true">
+                            +
                           </span>
                         </button>
-                        {isOpen && <p className="faq-answer">{item.answer}</p>}
+                        <div className={`faq-panel${isOpen ? " is-open" : ""}`}>
+                          <div className="faq-panel-inner">
+                            <p className="faq-answer">{item.answer}</p>
+                          </div>
+                        </div>
                       </div>
                     );
                   })}
@@ -870,6 +932,7 @@ export default function App() {
             </section>
           </>
         )}
+        </div>
       </main>
 
       {/* FOOTER */}

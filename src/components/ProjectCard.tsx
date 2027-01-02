@@ -58,6 +58,16 @@ export default function ProjectCard({ project }: Props) {
             >
               GitHub &#8599;
             </a>
+            {project.caseStudyUrl && (
+              <a
+                className="g-outline-btn"
+                href={project.caseStudyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Case Study &#8599;
+              </a>
+            )}
           </>
         ) : (
           <a

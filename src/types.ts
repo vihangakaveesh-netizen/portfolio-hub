@@ -15,6 +15,8 @@ export interface Project {
   demoUrl: string;
   /** Full URL of the service /health endpoint, or "" when not configured. */
   healthUrl: string;
+  /** Optional Case Study PDF path or URL. */
+  caseStudyUrl?: string;
 }
 
 export interface ExperienceStat {
@@ -24,39 +26,18 @@ export interface ExperienceStat {
   icon: "award" | "thumbs" | "check" | "globe";
 }
 
-export interface ShowcaseMedia {
-  src: string;
-  alt: string;
-  caption: string;
-  type?: "image" | "video";
-  poster?: string;
-}
-
-export type StackVariant = "right-up" | "left-up" | "right-down";
-
 export interface ShowcaseItem {
   id: string;
   number: string;
   title: string;
   description: string;
   tags: string[];
-  images: ShowcaseMedia[];
-  stackVariant: StackVariant;
-  aspectRatio: string;
+  videoWebm: string;
+  poster: string;
+  reelLabel: string;
   demoUrl?: string;
   caseStudyUrl?: string;
   statusLabel?: string;
-}
-
-export interface ExtraLiveApp {
-  id: string;
-  number: string;
-  title: string;
-  category: string;
-  description: string;
-  tags: string[];
-  demoUrl: string;
-  caseStudyUrl?: string;
 }
 
 export interface RecognitionItem {

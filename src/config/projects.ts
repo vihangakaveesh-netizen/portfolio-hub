@@ -1,6 +1,5 @@
 import type {
   ExperienceStat,
-  ExtraLiveApp,
   FaqItem,
   Project,
   RecognitionItem,
@@ -57,32 +56,9 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     description:
       "A private-tour discovery and chauffeur-guide booking portal designed for international travelers planning custom routes across Sri Lanka—replacing scattered PDF itineraries with structured trip inquiries.",
     tags: ["Client Build", "Travel Portal", "MapLibre", "Next.js"],
-    stackVariant: "right-up",
-    aspectRatio: "184 / 100",
-    images: [
-      {
-        type: "video",
-        src: "/videos/serendib-walkthrough.webm",
-        poster: "/images/serendib-1-hero.jpg",
-        alt: "Serendib Trails 20-second multi-page walkthrough",
-        caption: "20s Live Walkthrough",
-      },
-      {
-        src: "/images/serendib-1-hero.jpg",
-        alt: "Serendib Trails tourism portal hero and journey finder",
-        caption: "Hero & Journey Finder",
-      },
-      {
-        src: "/images/serendib-2-journeys.jpg",
-        alt: "Serendib Trails signature journeys and route cards",
-        caption: "Signature Journeys",
-      },
-      {
-        src: "/images/serendib-3-map.jpg",
-        alt: "Serendib Trails custom route builder map",
-        caption: "Custom Route Map",
-      },
-    ],
+    videoWebm: "/videos/serendib-walkthrough.webm",
+    poster: "/images/serendib-1-hero.jpg",
+    reelLabel: "20s Live Walkthrough",
     statusLabel: "Private Client Build",
   },
   {
@@ -92,32 +68,9 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     description:
       "A fast, mobile-first accessories e-commerce storefront and internal operations console built for a retail brand—covering storefront discovery, customer order tracking, and POS/inventory management.",
     tags: ["Client Storefront", "E-Commerce", "Order Tracking", "Admin & POS"],
-    stackVariant: "left-up",
-    aspectRatio: "198 / 100",
-    images: [
-      {
-        type: "video",
-        src: "/videos/nextlevel-walkthrough.webm",
-        poster: "/images/nextlevel-1-hero.jpg",
-        alt: "Next Level Mobile 20-second multi-page walkthrough",
-        caption: "20s Live Walkthrough",
-      },
-      {
-        src: "/images/nextlevel-1-hero.jpg",
-        alt: "Next Level Mobile storefront hero",
-        caption: "Storefront Hero",
-      },
-      {
-        src: "/images/nextlevel-2-track.png",
-        alt: "Next Level Mobile order tracking flow",
-        caption: "Order Tracking Flow",
-      },
-      {
-        src: "/images/nextlevel-3-admin.png",
-        alt: "Next Level Mobile admin and POS operations dashboard",
-        caption: "Admin & POS Dashboard",
-      },
-    ],
+    videoWebm: "/videos/nextlevel-walkthrough.webm",
+    poster: "/images/nextlevel-1-hero.jpg",
+    reelLabel: "20s Live Walkthrough",
     statusLabel: "Pre-Launch Client Store",
   },
   {
@@ -127,69 +80,10 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     description:
       "An editorial boutique floral storefront balancing warm product photography with a bespoke stem-by-stem bouquet builder and occasion scheduling—helping the business take structured online orders.",
     tags: ["Client Storefront", "Boutique Brand", "Bouquet Builder", "Pre-Launch"],
-    stackVariant: "right-down",
-    aspectRatio: "165 / 100",
-    images: [
-      {
-        type: "video",
-        src: "/videos/florals-walkthrough.webm",
-        poster: "/images/florals-1-hero.jpg",
-        alt: "Amour Florals 20-second multi-page walkthrough",
-        caption: "20s Live Walkthrough",
-      },
-      {
-        src: "/images/florals-1-hero.jpg",
-        alt: "Amour Florals boutique storefront hero",
-        caption: "Boutique Hero",
-      },
-      {
-        src: "/images/florals-2-studio.jpg",
-        alt: "Amour Florals bespoke bouquet studio overview",
-        caption: "Bespoke Bouquet Studio",
-      },
-      {
-        src: "/images/florals-3-builder.jpg",
-        alt: "Amour Florals interactive stem-by-stem bouquet builder",
-        caption: "Interactive Stem Builder",
-      },
-    ],
+    videoWebm: "/videos/florals-walkthrough.webm",
+    poster: "/images/florals-1-hero.jpg",
+    reelLabel: "20s Live Walkthrough",
     statusLabel: "Pre-Launch Client Store",
-  },
-];
-
-export const EXTRA_LIVE_APPS: ExtraLiveApp[] = [
-  {
-    id: "pm-tool-live",
-    number: "04",
-    title: "AI Standup PM Portal",
-    category: "Live Demo · Business Analysis & Workflow",
-    description:
-      "Turns Google Meet standup transcripts into human-approved Kanban updates with an Approve / Edit / Reject gate and immutable audit log.",
-    tags: ["FastAPI", "Approval Gate", "Audit Log"],
-    demoUrl: clean(import.meta.env.VITE_PM_TOOL_DEMO_URL) || "https://vihanga-pm-tool.web.app",
-    caseStudyUrl: "/docs/case-study-01-pm-tool.pdf",
-  },
-  {
-    id: "wattwise",
-    number: "05",
-    title: "WattWise — CEB Tariff Simulator",
-    category: "Live Demo · Interactive Web App",
-    description:
-      "Household electricity forecasting and Sri Lanka CEB tariff savings simulator comparing 10%, 20%, and 30% reduction scenarios in LKR.",
-    tags: ["React 19", "FastAPI ML", "Tariff Simulator"],
-    demoUrl: clean(import.meta.env.VITE_WATTWISE_DEMO_URL) || "https://vihanga-wattwise.web.app",
-  },
-  {
-    id: "fake-news",
-    number: "06",
-    title: "Explainable Fake News Detector",
-    category: "Live Demo · Applied AI / NLP",
-    description:
-      "Real-time headline and article URL credibility scoring with word-level explanation highlights and SSRF-safe page extraction.",
-    tags: ["Python", "NLP", "Explainable AI"],
-    demoUrl:
-      clean(import.meta.env.VITE_FAKE_NEWS_DEMO_URL) ||
-      "https://fake-news-app-157451883219.us-central1.run.app",
   },
 ];
 
@@ -246,6 +140,7 @@ export const PROJECTS: Project[] = [
     githubUrl: clean(import.meta.env.VITE_PM_TOOL_REPO_URL) || `${GITHUB_PROFILE}/PM-Tool`,
     demoUrl: clean(import.meta.env.VITE_PM_TOOL_DEMO_URL) || "https://vihanga-pm-tool.web.app",
     healthUrl: clean(import.meta.env.VITE_PM_TOOL_HEALTH_URL),
+    caseStudyUrl: "/docs/case-study-01-pm-tool.pdf",
   },
   {
     id: "wattwise",
