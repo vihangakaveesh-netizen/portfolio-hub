@@ -60,7 +60,6 @@ export default function StatusMonitor({ projects }: Props) {
       monitored.map(async (p) => [p.id, await checkHealth(p.healthUrl)] as const),
     );
 
-    // Ignore results from a superseded run.
     if (id !== runId.current) return;
     setStatuses(Object.fromEntries(results));
     setBusy(false);
@@ -73,36 +72,48 @@ export default function StatusMonitor({ projects }: Props) {
     };
   }, [refresh]);
 
-  return (
-    <section id="status" className="section" aria-labelledby="status-title">
-      <div className="section-head">
-        <div>
-          <h2 id="status-title">Live Service Status</h2>
-          <p className="muted">
-            Each live service's <code>/health</code> endpoint is pinged from your browser (6s timeout). Free-tier
-            hosts may take up to a minute to wake up.
-          </p>
-        </div>
-        <button type="button" className="btn" onClick={() => void refresh()} disabled={busy}>
-          {busy ? "Checking..." : "Refresh Status"}
-        </button>
-      </div>
+  if (monitored.length === 0) return null;
 
-      <ul className="status-list">
-        {monitored.map((p) => {
-          const s = statuses[p.id] ?? CHECKING;
-          return (
-            <li key={p.id} className="status-row">
-              <span className="status-name">{p.name}</span>
-              <span className={`badge badge-${s.state.toLowerCase()}`}>{s.state}</span>
-              <span className="status-latency muted">
-                {s.latencyMs !== null ? `${s.latencyMs} ms` : "-"}
-                {s.httpStatus !== null ? ` (HTTP ${s.httpStatus})` : ""}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+  return (
+    <section id="status" className="band band-stone" aria-labelledby="status-title">
+      <div className="container">
+        <div className="status-head">
+          <div>
+            <p className="eyebrow">Operational Check</p>
+            <h2 id="status-title" className="section-title">
+              Live Service Status
+            </h2>
+            <p className="section-lead">
+              Each deployed service&apos;s <code>/health</code> endpoint is pinged directly from your browser
+              (6s timeout). Free-tier Cloud Run instances may show cold-start latency on first wake-up.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => void refresh()}
+            disabled={busy}
+          >
+            {busy ? "Checking..." : "Refresh Status"}
+          </button>
+        </div>
+
+        <ul className="status-list">
+          {monitored.map((p) => {
+            const s = statuses[p.id] ?? CHECKING;
+            return (
+              <li key={p.id} className="status-row">
+                <span className="status-name">{p.name}</span>
+                <span className={`badge badge-${s.state.toLowerCase()}`}>{s.state}</span>
+                <span className="status-latency">
+                  {s.latencyMs !== null ? `${s.latencyMs} ms` : "-"}
+                  {s.httpStatus !== null ? ` (HTTP ${s.httpStatus})` : ""}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

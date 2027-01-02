@@ -1,186 +1,399 @@
-import { useMemo, useState } from "react";
-import { ALL_SKILLS, PROFILE, PROJECTS } from "./config/projects";
-import ProjectCard from "./components/ProjectCard";
-import StatusMonitor from "./components/StatusMonitor";
+import { useEffect, useMemo, useState } from "react";
+import FeaturedWorkItem from "./components/FeaturedWorkItem";
+import ProjectsArchive from "./components/ProjectsArchive";
 import ThemeToggle from "./components/ThemeToggle";
+import { HIGHLIGHTS, PROFILE, SERVICES, TIMELINE } from "./config/projects";
 
-const LIVE_FILTER = "__LIVE__";
+type View = "home" | "projects";
+type AudienceFilter = "all" | "client" | "app";
+
+function viewFromPath(): View {
+  return window.location.pathname.replace(/\/+$/, "") === "/projects" ? "projects" : "home";
+}
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const [view, setView] = useState<View>(viewFromPath);
+  const [audience, setAudience] = useState<AudienceFilter>("all");
 
-  const visible = useMemo(() => {
-    if (activeFilter === LIVE_FILTER) {
-      return PROJECTS.filter((p) => Boolean(p.demoUrl));
+  useEffect(() => {
+    const onPopState = () => {
+      setView(viewFromPath());
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = (next: View, hash?: string) => {
+    const targetPath = next === "projects" ? "/projects" : "/";
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
     }
-    if (activeFilter) {
-      return PROJECTS.filter((p) => p.skills.includes(activeFilter));
+    setView(next);
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo(0, 0);
     }
-    return PROJECTS;
-  }, [activeFilter]);
+  };
+
+  const filteredHighlights = useMemo(() => {
+    if (audience === "all") return HIGHLIGHTS;
+    return HIGHLIGHTS.filter((item) => item.audience === audience);
+  }, [audience]);
+
+  const clientCount = useMemo(() => HIGHLIGHTS.filter((h) => h.audience === "client").length, []);
+  const appCount = useMemo(() => HIGHLIGHTS.filter((h) => h.audience === "app").length, []);
 
   return (
-    <>
+    <div className="site-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#">
+          <a
+            className="brand"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("home");
+            }}
+          >
             {PROFILE.name}
           </a>
-          <nav aria-label="Primary">
-            <a href="#projects">Projects</a>
-            <a href="#delivery">Client Delivery</a>
-            <a href="#status">Status</a>
+
+          <nav className="topnav" aria-label="Primary">
+            <a
+              href="/#work"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("home", "work");
+              }}
+            >
+              Selected Work
+            </a>
+            <a
+              href="/#services"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("home", "services");
+              }}
+            >
+              How I Help
+            </a>
+            <a
+              href="/#story"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("home", "story");
+              }}
+            >
+              Story
+            </a>
+            <a
+              href="/projects"
+              className={view === "projects" ? "nav-active" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("projects");
+              }}
+            >
+              All Projects
+            </a>
           </nav>
-          <ThemeToggle />
+
+          <div className="topbar-actions">
+            <ThemeToggle />
+            <a className="btn btn-primary btn-sm" href={`mailto:${PROFILE.email}`}>
+              Let&apos;s Talk
+            </a>
+          </div>
         </div>
       </header>
 
       <main>
-        <section className="hero">
-          <p className="eyebrow">Software Engineering &middot; DevOps &middot; ITSM &middot; Colombo, Sri Lanka</p>
-          <h1>{PROFILE.name}</h1>
-          <p className="lead">
-            First-Class BSc (Hons) Software Engineering graduate &amp; Extended SE Intern at Virtusa. Building reliable
-            cloud deployments, workflow automation, and full-stack applications.
-          </p>
+        {view === "projects" ? (
+          <ProjectsArchive onBackHome={() => navigate("home")} />
+        ) : (
+          <>
+            {/* BAND 1: HERO (WARM IVORY) */}
+            <section className="band band-ivory hero-band">
+              <div className="container hero-grid">
+                <div className="hero-copy">
+                  <div className="availability">
+                    <span className="avail-dot" aria-hidden="true" />
+                    <span>Colombo, Sri Lanka &middot; Available for client work &amp; full-time roles</span>
+                  </div>
 
-          <ul className="cred-list" aria-label="Highlights">
-            <li className="cred-item">BSc SE (First Class)</li>
-            <li className="cred-item">Virtusa (Java / Angular / ITSM)</li>
-            <li className="cred-item">AWS CLF-C02 (In Progress)</li>
-          </ul>
+                  <h1 className="hero-title">
+                    I build calm, practical web platforms&mdash;and turn messy workflows into clear systems.
+                  </h1>
 
-          <div className="hero-actions">
-            <a className="btn" href="#projects">
-              Explore Projects &#8595;
-            </a>
-            <a className="btn btn-ghost" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub Profile &#8599;
-            </a>
-            <a className="btn btn-ghost" href="mailto:vihangapalliyage@gmail.com">
-              Email Me
-            </a>
-          </div>
-        </section>
+                  <p className="hero-lead">
+                    I work with business owners to launch e-commerce storefronts and booking portals that feel
+                    effortless to use, while bringing enterprise operations and business analysis rigor to every
+                    release.
+                  </p>
 
-        <section id="projects" className="section" aria-labelledby="projects-title">
-          <div className="section-head">
-            <div>
-              <h2 id="projects-title">Featured Projects</h2>
-              <p className="muted">Click any live app to test it immediately, or inspect the source on GitHub.</p>
-            </div>
-          </div>
+                  <div className="hero-actions">
+                    <a
+                      className="btn btn-primary"
+                      href="#work"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate("home", "work");
+                      }}
+                    >
+                      See Selected Work &#8595;
+                    </a>
+                    <a className="btn btn-outline" href={`mailto:${PROFILE.email}`}>
+                      Let&apos;s Talk
+                    </a>
+                    <a
+                      className="text-link"
+                      href={PROFILE.caseStudyPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Read PM Case Study (PDF) &#8599;
+                    </a>
+                  </div>
+                </div>
 
-          <div className="pills" role="group" aria-label="Filter projects">
-            <button
-              type="button"
-              className={`pill${activeFilter === null ? " pill-active" : ""}`}
-              aria-pressed={activeFilter === null}
-              onClick={() => setActiveFilter(null)}
-            >
-              All ({PROJECTS.length})
-            </button>
-            <button
-              type="button"
-              className={`pill${activeFilter === LIVE_FILTER ? " pill-active" : ""}`}
-              aria-pressed={activeFilter === LIVE_FILTER}
-              onClick={() => setActiveFilter(activeFilter === LIVE_FILTER ? null : LIVE_FILTER)}
-            >
-              Live Demos
-            </button>
-            {ALL_SKILLS.map((skill) => (
-              <button
-                key={skill}
-                type="button"
-                className={`pill${activeFilter === skill ? " pill-active" : ""}`}
-                aria-pressed={activeFilter === skill}
-                onClick={() => setActiveFilter(activeFilter === skill ? null : skill)}
-              >
-                {skill}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid">
-            {visible.map((p) => (
-              <ProjectCard key={p.id} project={p} />
-            ))}
-          </div>
-        </section>
-
-        <section id="delivery" className="section" aria-labelledby="delivery-title">
-          <div className="section-head">
-            <div>
-              <h2 id="delivery-title">Enterprise &amp; Client Delivery</h2>
-              <p className="muted">Production systems and private client platforms delivered end-to-end.</p>
-            </div>
-          </div>
-
-          <div className="grid grid-2">
-            <article className="card delivery-card">
-              <div className="card-top">
-                <h3>Telecom Enterprise Operations</h3>
-                <span className="chip">Virtusa</span>
+                <div className="hero-portrait-wrap">
+                  <div className="portrait-backing" aria-hidden="true" />
+                  <figure className="portrait-frame">
+                    <img
+                      src="/images/vihanga-portrait.jpg"
+                      alt="Vihanga Kaveesh outdoors in Sri Lanka"
+                    />
+                  </figure>
+                </div>
               </div>
-              <p className="muted">
-                Java and Angular change requests (CR), keep-the-lights-on (KTLO) maintenance, incident triage, and
-                REST/SOAP release validation.
-              </p>
-            </article>
+            </section>
 
-            <article className="card delivery-card">
-              <div className="card-top">
-                <h3>Next Level Mobile &mdash; E-Commerce</h3>
-                <span className="chip">Client Delivery</span>
-              </div>
-              <p className="muted">
-                Production mobile-accessories storefront with catalog, order workflows, custom domain setup, and ongoing
-                cloud support.
-              </p>
-              <div className="card-actions">
-                <a className="btn" href="https://nextlevelmobile01.com" target="_blank" rel="noopener noreferrer">
-                  Visit Live Site &#8599;
-                </a>
-              </div>
-            </article>
+            {/* BAND 2: HOW I HELP (CRISP WHITE) */}
+            <section id="services" className="band band-white">
+              <div className="container">
+                <div className="section-head">
+                  <div>
+                    <p className="eyebrow">How I Help</p>
+                    <h2 className="section-title">Practical delivery from first idea to steady production.</h2>
+                  </div>
+                  <p className="section-aside">
+                    Whether you are a business launching a storefront or a team untangling daily operations, the goal is
+                    the same: clear scope, clean UX, and zero guesswork.
+                  </p>
+                </div>
 
-            <article className="card delivery-card">
-              <div className="card-top">
-                <h3>Serendib Trails &mdash; Tourism Portal</h3>
-                <span className="chip">Private Repo</span>
+                <div className="services-grid">
+                  {SERVICES.map((service) => (
+                    <article key={service.number} className="service-card">
+                      <span className="service-num">{service.number}</span>
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+                      <ul className="service-list">
+                        {service.deliverables.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <p className="muted">
-                Sri Lanka private tour and chauffeur-guide booking platform built with Next.js, TypeScript, Firebase,
-                and interactive MapLibre itineraries.
-              </p>
-            </article>
+            </section>
 
-            <article className="card delivery-card">
-              <div className="card-top">
-                <h3>Floral E-Commerce Platform</h3>
-                <span className="chip">Domain Pending</span>
+            {/* BAND 3: SELECTED WORK (SOFT STONE) */}
+            <section id="work" className="band band-stone">
+              <div className="container">
+                <div className="section-head">
+                  <div>
+                    <p className="eyebrow">Selected Work</p>
+                    <h2 className="section-title">Client storefronts, booking portals &amp; live web apps.</h2>
+                  </div>
+                  <div className="pills" role="group" aria-label="Filter selected work">
+                    <button
+                      type="button"
+                      className={`pill${audience === "all" ? " pill-active" : ""}`}
+                      aria-pressed={audience === "all"}
+                      onClick={() => setAudience("all")}
+                    >
+                      All Highlights ({HIGHLIGHTS.length})
+                    </button>
+                    <button
+                      type="button"
+                      className={`pill${audience === "client" ? " pill-active" : ""}`}
+                      aria-pressed={audience === "client"}
+                      onClick={() => setAudience("client")}
+                    >
+                      Client Websites ({clientCount})
+                    </button>
+                    <button
+                      type="button"
+                      className={`pill${audience === "app" ? " pill-active" : ""}`}
+                      aria-pressed={audience === "app"}
+                      onClick={() => setAudience("app")}
+                    >
+                      Live Web Apps ({appCount})
+                    </button>
+                  </div>
+                </div>
+
+                <div className="work-list">
+                  {filteredHighlights.map((item, idx) => (
+                    <FeaturedWorkItem key={item.id} item={item} reversed={idx % 2 === 1} />
+                  ))}
+                </div>
+
+                <div className="archive-banner">
+                  <div>
+                    <h3>Looking for source code, tech stacks, or live API health?</h3>
+                    <p>
+                      Browse all 6 public repositories, architecture details, and real-time service status in the
+                      technical archive.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => navigate("projects")}
+                  >
+                    Browse All Projects &amp; GitHub &#8594;
+                  </button>
+                </div>
               </div>
-              <p className="muted">
-                Custom floral storefront, product catalog, and order management platform delivered for a private client.
-              </p>
-            </article>
-          </div>
-        </section>
+            </section>
 
-        <StatusMonitor projects={PROJECTS} />
+            {/* BAND 4: STORY & EXPERIENCE (CRISP WHITE) */}
+            <section id="story" className="band band-white">
+              <div className="container">
+                <blockquote className="pull-quote">
+                  &ldquo;Good software should feel effortless to use&mdash;and clear to maintain long after launch
+                  day.&rdquo;
+                </blockquote>
+
+                <div className="story-grid">
+                  <div className="story-narrative">
+                    <p className="eyebrow">Background &amp; Perspective</p>
+                    <h2 className="section-title">Bridging business goals and live production systems.</h2>
+                    <p>
+                      My work sits at the intersection of client delivery and enterprise operations. On the enterprise
+                      side, I support live telecom systems&mdash;handling change requests, REST/SOAP validation, and
+                      keeping production steady. On the client side, I partner directly with founders to ship clean
+                      e-commerce stores and custom booking platforms.
+                    </p>
+                    <p>
+                      Because I see both sides, I do not build bloated interfaces or over-engineered tools. Every
+                      project starts with how real people will actually use it on a Monday morning.
+                    </p>
+                  </div>
+
+                  <div className="timeline-list" aria-label="Experience and education timeline">
+                    {TIMELINE.map((item) => (
+                      <article key={item.org} className="timeline-row">
+                        <div className="timeline-top">
+                          <h3>{item.org}</h3>
+                          <span className="timeline-period">{item.period}</span>
+                        </div>
+                        <p className="timeline-role">{item.role}</p>
+                        <p className="timeline-detail">{item.detail}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* BAND 5: HOW WORKING TOGETHER FEELS (WARM IVORY) */}
+            <section className="band band-ivory process-band">
+              <div className="container">
+                <div className="section-head">
+                  <div>
+                    <p className="eyebrow">Working Together</p>
+                    <h2 className="section-title">Simple, transparent steps from conversation to launch.</h2>
+                  </div>
+                </div>
+
+                <div className="process-grid">
+                  <article className="process-step">
+                    <span className="process-num">01.</span>
+                    <h3>Listen &amp; Map</h3>
+                    <p>
+                      We clarify what your customers or team actually need, lock down the core pages and workflows, and
+                      cut out unnecessary clutter before writing code.
+                    </p>
+                  </article>
+                  <article className="process-step">
+                    <span className="process-num">02.</span>
+                    <h3>Design &amp; Build</h3>
+                    <p>
+                      I build in clear milestones with real previews you can click through on your phone and laptop, so
+                      there are no surprises at the end.
+                    </p>
+                  </article>
+                  <article className="process-step">
+                    <span className="process-num">03.</span>
+                    <h3>Launch &amp; Hand Over</h3>
+                    <p>
+                      Every form, payment or order flow, and domain setting is tested before go-live, followed by a
+                      clean handover and steady post-launch support.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
-      <footer className="footer muted">
-        <span>
-          &copy; {new Date().getFullYear()} {PROFILE.name} &middot; Colombo, Sri Lanka
-        </span>
-        <div className="footer-links">
-          <a href="mailto:vihangapalliyage@gmail.com">vihangapalliyage@gmail.com</a>
-          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
+      {/* BAND 6: CLOSING CTA & FOOTER (DEEP INK) */}
+      <footer className="band band-ink footer-band">
+        <div className="container">
+          <div className="cta-block">
+            <p className="eyebrow eyebrow-light">Start a Conversation</p>
+            <h2 className="cta-title">
+              Have a storefront, web platform, or operational problem you want solved?
+            </h2>
+            <p className="cta-sub">
+              Reach out with a short note about what you are building or hiring for. I respond personally within a day.
+            </p>
+            <div className="cta-actions">
+              <a className="btn btn-light" href={`mailto:${PROFILE.email}`}>
+                Email {PROFILE.email}
+              </a>
+              <button
+                type="button"
+                className="btn btn-ink-outline"
+                onClick={() => navigate("projects")}
+              >
+                Browse All Projects
+              </button>
+              <a
+                className="btn btn-ink-outline"
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub &#8599;
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>
+              &copy; {new Date().getFullYear()} {PROFILE.name} &middot; {PROFILE.location}
+            </span>
+            <div className="footer-links">
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+              <a href={PROFILE.caseStudyPdfUrl} target="_blank" rel="noopener noreferrer">
+                PM Case Study (PDF)
+              </a>
+              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

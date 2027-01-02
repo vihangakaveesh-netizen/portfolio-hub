@@ -17,6 +17,37 @@ export interface Project {
   healthUrl: string;
 }
 
+export interface HighlightWork {
+  id: string;
+  number: string;
+  title: string;
+  category: string;
+  audience: "client" | "app";
+  year: string;
+  summary: string;
+  outcome: string;
+  image?: string;
+  imageAlt?: string;
+  demoUrl?: string;
+  caseStudyUrl?: string;
+  statusLabel: string;
+  highlights: string[];
+}
+
+export interface ServicePillar {
+  number: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+}
+
+export interface TimelineItem {
+  org: string;
+  period: string;
+  role: string;
+  detail: string;
+}
+
 export type ServiceState = "UP" | "COLD-STARTING" | "OFFLINE" | "NOT-CONFIGURED" | "CHECKING";
 
 export interface ServiceStatus {
