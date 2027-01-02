@@ -24,39 +24,43 @@ export default function ProjectsArchive({ onBackHome }: Props) {
 
   return (
     <div className="archive-shell">
-      <section className="band band-ivory archive-hero">
-        <div className="container">
+      <section className="g-band g-light archive-hero">
+        <div className="g-container">
           <button type="button" className="back-link" onClick={onBackHome}>
-            &larr; Back to Overview
+            &larr; BACK TO OVERVIEW
           </button>
 
           <div className="archive-head">
             <div>
-              <p className="eyebrow">Technical Archive &amp; Source Code</p>
-              <h1 className="archive-title">All Public Projects &amp; Repositories</h1>
+              <p className="g-eyebrow">04B/ TECHNICAL ARCHIVE</p>
+              <h1 className="archive-title">ALL PUBLIC PROJECTS &amp; REPOSITORIES</h1>
               <p className="archive-lead">
-                Every open-source build with its full technology stack, architecture notes, GitHub repository,
-                and live deployment links where available.
+                Every open-source build with its full technology stack, GitHub repository, and live deployment
+                links where available.
               </p>
             </div>
+
             <a
-              className="btn btn-outline"
+              className="g-pill-cta g-pill-cta-dark"
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub Profile &#8599;
+              <span>GitHub Profile</span>
+              <span className="g-lime-circle" aria-hidden="true">
+                &#8599;
+              </span>
             </a>
           </div>
         </div>
       </section>
 
-      <section className="band band-white">
-        <div className="container">
-          <div className="pills" role="group" aria-label="Filter public projects">
+      <section className="g-band g-light archive-list-band">
+        <div className="g-container">
+          <div className="g-pills" role="group" aria-label="Filter public projects">
             <button
               type="button"
-              className={`pill${activeFilter === null ? " pill-active" : ""}`}
+              className={`g-filter-pill${activeFilter === null ? " active" : ""}`}
               aria-pressed={activeFilter === null}
               onClick={() => setActiveFilter(null)}
             >
@@ -64,7 +68,7 @@ export default function ProjectsArchive({ onBackHome }: Props) {
             </button>
             <button
               type="button"
-              className={`pill${activeFilter === LIVE_FILTER ? " pill-active" : ""}`}
+              className={`g-filter-pill${activeFilter === LIVE_FILTER ? " active" : ""}`}
               aria-pressed={activeFilter === LIVE_FILTER}
               onClick={() => setActiveFilter(activeFilter === LIVE_FILTER ? null : LIVE_FILTER)}
             >
@@ -74,7 +78,7 @@ export default function ProjectsArchive({ onBackHome }: Props) {
               <button
                 key={skill}
                 type="button"
-                className={`pill${activeFilter === skill ? " pill-active" : ""}`}
+                className={`g-filter-pill${activeFilter === skill ? " active" : ""}`}
                 aria-pressed={activeFilter === skill}
                 onClick={() => setActiveFilter(activeFilter === skill ? null : skill)}
               >

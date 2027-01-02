@@ -1,12 +1,21 @@
-import type { HighlightWork, Project, ServicePillar, TimelineItem } from "../types";
+import type {
+  ExperienceStat,
+  ExtraLiveApp,
+  FaqItem,
+  Project,
+  RecognitionItem,
+  ShowcaseItem,
+} from "../types";
 
 const GITHUB_PROFILE = "https://github.com/vihangakaveesh-netizen";
 
 export const PROFILE = {
+  brand: "VIHANGA",
   name: "Vihanga Kaveesh",
   location: "Colombo, Sri Lanka",
   email: "vihangapalliyage@gmail.com",
-  headline: "Web Platforms, E-Commerce & Systems Delivery",
+  linkedinUrl: "https://www.linkedin.com/in/vihanga-kaveesh-36ab63275",
+  headline: "Independent Web Developer & Systems Delivery",
   githubUrl: GITHUB_PROFILE,
   caseStudyPdfUrl: "/docs/case-study-01-pm-tool.pdf",
 } as const;
@@ -16,188 +25,213 @@ function clean(value: string | undefined): string {
   return (value ?? "").trim();
 }
 
-export const SERVICES: ServicePillar[] = [
-  {
-    number: "01",
-    title: "Brand Websites & E-Commerce",
-    description:
-      "Fast, mobile-first storefronts and booking portals shaped around how your customers actually browse, inquire, and buy.",
-    deliverables: [
-      "Custom storefront & catalog design",
-      "Inquiry, booking & order workflows",
-      "Domain, SSL & search-ready setup",
-    ],
-  },
-  {
-    number: "02",
-    title: "Internal Tools & Workflow Clarity",
-    description:
-      "Replacing scattered spreadsheets and email threads with lightweight portals that give teams one clear source of truth.",
-    deliverables: [
-      "As-Is / To-Be process mapping",
-      "Human-reviewed AI & automation",
-      "Audit trails & clean reporting exports",
-    ],
-  },
-  {
-    number: "03",
-    title: "Launch, QA & Ongoing Support",
-    description:
-      "Calm production releases backed by API validation, uptime checks, and straightforward handover documentation.",
-    deliverables: [
-      "Pre-launch QA & payload verification",
-      "Cloud hosting & health monitoring",
-      "Post-launch fixes & steady maintenance",
-    ],
-  },
+export const HERO_SERVICES: string[] = [
+  "Web Platforms",
+  "E-Commerce",
+  "Workflow Tools",
+  "IT Operations",
 ];
 
-export const HIGHLIGHTS: HighlightWork[] = [
+export const HERO_AVATARS: string[] = ["ST", "NL", "AF", "PM"];
+
+export const TICKER_ITEMS: string[] = [
+  "WEB PLATFORMS",
+  "E-COMMERCE",
+  "BUSINESS ANALYSIS",
+  "WORKFLOW AUTOMATION",
+  "CLOUD & QA",
+];
+
+export const EXPERIENCE_STATS: ExperienceStat[] = [
+  { value: "1", suffix: "st", label: "CLASS HONOURS, BSC SE", icon: "award" },
+  { value: "3", suffix: "+", label: "CLIENT WEB & STOREFRONT BUILDS", icon: "thumbs" },
+  { value: "6", suffix: "+", label: "PUBLIC CLOUD & AI SYSTEMS", icon: "check" },
+  { value: "2026", suffix: "", label: "VIRTUSA CATALYST AWARD", icon: "globe" },
+];
+
+export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: "serendib-trails",
     number: "01",
-    title: "Serendib Trails — Tourism & Chauffeur Portal",
-    category: "Client Delivery · Travel & Hospitality",
-    audience: "client",
-    year: "2026",
-    summary:
-      "A private-tour discovery and chauffeur-guide booking portal designed for international travelers planning custom trips across Sri Lanka.",
-    outcome:
-      "Replaced back-and-forth PDF itineraries with interactive map routes, curated day-by-day packages, and structured trip inquiries.",
-    image: "/images/client-tourism-portal.png",
-    imageAlt: "Serendib Trails Sri Lanka tourism portal hero and itinerary view",
-    statusLabel: "Private Client Build",
-    highlights: [
-      "Interactive MapLibre tour routes",
-      "Structured booking & inquiry capture",
-      "Mobile-friendly destination guides",
+    title: "Serendib Trails",
+    description:
+      "A private-tour discovery and chauffeur-guide booking portal designed for international travelers planning custom routes across Sri Lanka—replacing scattered PDF itineraries with structured trip inquiries.",
+    tags: ["Client Build", "Travel Portal", "MapLibre", "Next.js"],
+    stackVariant: "right-up",
+    aspectRatio: "184 / 100",
+    images: [
+      {
+        type: "video",
+        src: "/videos/serendib-walkthrough.webm",
+        poster: "/images/serendib-1-hero.jpg",
+        alt: "Serendib Trails 20-second multi-page walkthrough",
+        caption: "20s Live Walkthrough",
+      },
+      {
+        src: "/images/serendib-1-hero.jpg",
+        alt: "Serendib Trails tourism portal hero and journey finder",
+        caption: "Hero & Journey Finder",
+      },
+      {
+        src: "/images/serendib-2-journeys.jpg",
+        alt: "Serendib Trails signature journeys and route cards",
+        caption: "Signature Journeys",
+      },
+      {
+        src: "/images/serendib-3-map.jpg",
+        alt: "Serendib Trails custom route builder map",
+        caption: "Custom Route Map",
+      },
     ],
+    statusLabel: "Private Client Build",
   },
   {
     id: "next-level-mobile",
     number: "02",
-    title: "Next Level Mobile — Accessories Storefront",
-    category: "Client Delivery · Pre-Launch",
-    audience: "client",
-    year: "2026",
-    summary:
-      "A clean, mobile-first retail e-commerce storefront built for a phone accessories brand preparing for public launch.",
-    outcome:
-      "Organized multi-category inventory into fast-loading product collections with clear pricing and straightforward checkout.",
-    image: "/images/client-next-level-mobile.png",
-    imageAlt: "Next Level Mobile e-commerce storefront preview",
-    statusLabel: "Pre-Launch Client Store",
-    highlights: [
-      "Mobile-first product catalog",
-      "Category & device filtering",
-      "Streamlined order workflow",
+    title: "Next Level Mobile",
+    description:
+      "A fast, mobile-first accessories e-commerce storefront and internal operations console built for a retail brand—covering storefront discovery, customer order tracking, and POS/inventory management.",
+    tags: ["Client Storefront", "E-Commerce", "Order Tracking", "Admin & POS"],
+    stackVariant: "left-up",
+    aspectRatio: "198 / 100",
+    images: [
+      {
+        type: "video",
+        src: "/videos/nextlevel-walkthrough.webm",
+        poster: "/images/nextlevel-1-hero.jpg",
+        alt: "Next Level Mobile 20-second multi-page walkthrough",
+        caption: "20s Live Walkthrough",
+      },
+      {
+        src: "/images/nextlevel-1-hero.jpg",
+        alt: "Next Level Mobile storefront hero",
+        caption: "Storefront Hero",
+      },
+      {
+        src: "/images/nextlevel-2-track.png",
+        alt: "Next Level Mobile order tracking flow",
+        caption: "Order Tracking Flow",
+      },
+      {
+        src: "/images/nextlevel-3-admin.png",
+        alt: "Next Level Mobile admin and POS operations dashboard",
+        caption: "Admin & POS Dashboard",
+      },
     ],
+    statusLabel: "Pre-Launch Client Store",
   },
   {
     id: "amour-florals",
     number: "03",
-    title: "Amour Florals — Boutique Floral Storefront",
-    category: "Client Delivery · Pre-Launch",
-    audience: "client",
-    year: "2026",
-    summary:
-      "An editorial floral e-commerce experience balancing warm product photography with clear bouquet sizing and delivery-date ordering.",
-    outcome:
-      "Gave a boutique florist a calm, trustworthy online storefront ready to accept custom occasion orders without phone-tag friction.",
-    image: "/images/client-amour-florals.png",
-    imageAlt: "Amour Florals boutique floral e-commerce storefront preview",
+    title: "Amour Florals",
+    description:
+      "An editorial boutique floral storefront balancing warm product photography with a bespoke stem-by-stem bouquet builder and occasion scheduling—helping the business take structured online orders.",
+    tags: ["Client Storefront", "Boutique Brand", "Bouquet Builder", "Pre-Launch"],
+    stackVariant: "right-down",
+    aspectRatio: "165 / 100",
+    images: [
+      {
+        type: "video",
+        src: "/videos/florals-walkthrough.webm",
+        poster: "/images/florals-1-hero.jpg",
+        alt: "Amour Florals 20-second multi-page walkthrough",
+        caption: "20s Live Walkthrough",
+      },
+      {
+        src: "/images/florals-1-hero.jpg",
+        alt: "Amour Florals boutique storefront hero",
+        caption: "Boutique Hero",
+      },
+      {
+        src: "/images/florals-2-studio.jpg",
+        alt: "Amour Florals bespoke bouquet studio overview",
+        caption: "Bespoke Bouquet Studio",
+      },
+      {
+        src: "/images/florals-3-builder.jpg",
+        alt: "Amour Florals interactive stem-by-stem bouquet builder",
+        caption: "Interactive Stem Builder",
+      },
+    ],
     statusLabel: "Pre-Launch Client Store",
-    highlights: [
-      "Editorial collection showcase",
-      "Occasion & delivery scheduling",
-      "Clean order management flow",
-    ],
-  },
-  {
-    id: "pm-tool-highlight",
-    number: "04",
-    title: "AI Standup-to-Ticket PM Portal",
-    category: "Live Demo · Business Analysis & Workflow",
-    audience: "app",
-    year: "2026",
-    summary:
-      "Built to solve a real legacy-team gap where updates lived in emails and spreadsheets—turning Google Meet standup transcripts into human-approved Kanban updates.",
-    outcome:
-      "Zero automatic overwrites: every AI-drafted status update sits in an Approve / Edit / Reject queue with an immutable audit log.",
-    image: "/images/pm-tool-approval.png",
-    imageAlt: "Human-in-the-Loop Approval Queue in the PM Portal",
-    demoUrl: clean(import.meta.env.VITE_PM_TOOL_DEMO_URL) || "https://vihanga-pm-tool.web.app",
-    caseStudyUrl: "/docs/case-study-01-pm-tool.pdf",
-    statusLabel: "Live Public Demo",
-    highlights: [
-      "1-click demo login & sample standup",
-      "Human-in-the-loop approval gate",
-      "Shared Dev-to-QA Kanban + CSV export",
-    ],
-  },
-  {
-    id: "wattwise-highlight",
-    number: "05",
-    title: "WattWise — Energy & CEB Tariff Simulator",
-    category: "Live Demo · Interactive Web App",
-    audience: "app",
-    year: "2026",
-    summary:
-      "A practical household electricity forecasting and Sri Lanka CEB tariff simulator that turns monthly appliance usage into clear LKR savings scenarios.",
-    outcome:
-      "Helps households compare 10%, 20%, and 30% usage reductions side by side before their next utility bill arrives.",
-    demoUrl: clean(import.meta.env.VITE_WATTWISE_DEMO_URL) || "https://vihanga-wattwise.web.app",
-    statusLabel: "Live Public Demo",
-    highlights: [
-      "Interactive CEB tariff reduction slider",
-      "Monthly & annual LKR savings breakdown",
-      "1-click demo user sign-in",
-    ],
-  },
-  {
-    id: "fake-news-highlight",
-    number: "06",
-    title: "Explainable Fake News Detector",
-    category: "Live Demo · Applied AI / NLP",
-    audience: "app",
-    year: "2026",
-    summary:
-      "An NLP verification tool that scores headlines or live article URLs and highlights the exact words driving each credibility prediction.",
-    outcome:
-      "Pairs a Real-vs-Fake probability gauge with token-level highlights and SSRF-safe URL fetching so readers see why a score was assigned.",
-    demoUrl:
-      clean(import.meta.env.VITE_FAKE_NEWS_DEMO_URL) ||
-      "https://fake-news-app-157451883219.us-central1.run.app",
-    statusLabel: "Live Public Demo",
-    highlights: [
-      "Word-level explanation highlights",
-      "Credible, clickbait & ambiguous presets",
-      "Safe live article URL extraction",
-    ],
   },
 ];
 
-export const TIMELINE: TimelineItem[] = [
+export const EXTRA_LIVE_APPS: ExtraLiveApp[] = [
   {
-    org: "Independent Web & Systems Delivery",
-    period: "2024 – Present",
-    role: "Client Storefronts, Booking Portals & Technical Consulting",
-    detail:
-      "Partnering directly with small businesses and founders to scope requirements, design clean interfaces, and ship production web platforms.",
+    id: "pm-tool-live",
+    number: "04",
+    title: "AI Standup PM Portal",
+    category: "Live Demo · Business Analysis & Workflow",
+    description:
+      "Turns Google Meet standup transcripts into human-approved Kanban updates with an Approve / Edit / Reject gate and immutable audit log.",
+    tags: ["FastAPI", "Approval Gate", "Audit Log"],
+    demoUrl: clean(import.meta.env.VITE_PM_TOOL_DEMO_URL) || "https://vihanga-pm-tool.web.app",
+    caseStudyUrl: "/docs/case-study-01-pm-tool.pdf",
   },
   {
-    org: "Virtusa — Enterprise Telecom Operations",
-    period: "2025 – Present",
-    role: "Production Support (KTLO), Change Requests & API Validation",
-    detail:
-      "Supporting live enterprise systems across Java, Angular, and REST/SOAP integrations. Recipient of the Virtusa Catalyst Award (Nov 2026).",
+    id: "wattwise",
+    number: "05",
+    title: "WattWise — CEB Tariff Simulator",
+    category: "Live Demo · Interactive Web App",
+    description:
+      "Household electricity forecasting and Sri Lanka CEB tariff savings simulator comparing 10%, 20%, and 30% reduction scenarios in LKR.",
+    tags: ["React 19", "FastAPI ML", "Tariff Simulator"],
+    demoUrl: clean(import.meta.env.VITE_WATTWISE_DEMO_URL) || "https://vihanga-wattwise.web.app",
   },
   {
-    org: "Cardiff Metropolitan University",
-    period: "2024",
-    role: "BSc (Hons) Software Engineering — First Class Honours",
-    detail:
-      "Graduated with First Class Honours, focusing on software architecture, databases, and applied machine learning.",
+    id: "fake-news",
+    number: "06",
+    title: "Explainable Fake News Detector",
+    category: "Live Demo · Applied AI / NLP",
+    description:
+      "Real-time headline and article URL credibility scoring with word-level explanation highlights and SSRF-safe page extraction.",
+    tags: ["Python", "NLP", "Explainable AI"],
+    demoUrl:
+      clean(import.meta.env.VITE_FAKE_NEWS_DEMO_URL) ||
+      "https://fake-news-app-157451883219.us-central1.run.app",
+  },
+];
+
+export const RECOGNITION_ITEMS: RecognitionItem[] = [
+  {
+    title: "Sharp Analytical Rigor & Ownership",
+    quote:
+      "Vihanga consistently demonstrates sharp analytical skills, a strong willingness to learn, and the ability to perform effectively under pressure—grasping unfamiliar systems quickly and contributing reliably to production operations.",
+    author: "Chamara Wijeratne",
+    role: "Virtusa Sri Lanka · Catalyst Award Nomination (Nov 2026)",
+    initials: "CW",
+  },
+  {
+    title: "Clarity From Scope to Launch",
+    quote:
+      "Across client storefronts and internal workflow tools, every build starts with mapping how real people work on a Monday morning—then shipping clean interfaces, verified APIs, and straightforward handover documentation.",
+    author: "Independent Client Delivery",
+    role: "Storefronts, Booking Portals & Operations · 2024–2026",
+    initials: "VK",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "What services do you offer?",
+    answer:
+      "I build custom brand websites, e-commerce storefronts, and booking portals for growing businesses—and design lightweight internal workflow tools, business analysis documentation, and QA/release support for engineering teams.",
+  },
+  {
+    question: "How do we start a client website or storefront project?",
+    answer:
+      "Send a short email describing your business, what pages or product flows you need, and your timeline. We align on scope first, then build in clear visual milestones you can test on mobile and desktop before launch.",
+  },
+  {
+    question: "Are you open to full-time Technical BA or Operations roles?",
+    answer:
+      "Yes. Alongside independent client delivery, I am open to full-time roles in Technical Business Analysis, Application Support / Technical Operations, ITSM, and Governance—bringing live enterprise telecom production experience.",
+  },
+  {
+    question: "Where can I inspect source code and live demos?",
+    answer:
+      "Use the All Projects page in the top navigation to browse all 6 public GitHub repositories, full technology stacks, live demo links, and real-time /health service checks.",
   },
 ];
 

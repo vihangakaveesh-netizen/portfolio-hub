@@ -39,15 +39,33 @@ export default function ProjectCard({ project }: Props) {
       <div className="archive-card-actions">
         {isLive ? (
           <>
-            <a className="btn btn-primary btn-sm" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-              Open Live App &#8599;
+            <a
+              className="g-pill-cta g-pill-cta-dark g-pill-sm"
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Live App</span>
+              <span className="g-lime-circle" aria-hidden="true">
+                &#8599;
+              </span>
             </a>
-            <a className="btn btn-outline btn-sm" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              className="g-outline-btn"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub &#8599;
             </a>
           </>
         ) : (
-          <a className="btn btn-outline btn-sm" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+          <a
+            className="g-outline-btn"
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View on GitHub &#8599;
           </a>
         )}

@@ -17,44 +17,66 @@ export interface Project {
   healthUrl: string;
 }
 
-export interface HighlightWork {
+export interface ExperienceStat {
+  value: string;
+  suffix: string;
+  label: string;
+  icon: "award" | "thumbs" | "check" | "globe";
+}
+
+export interface ShowcaseMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  type?: "image" | "video";
+  poster?: string;
+}
+
+export type StackVariant = "right-up" | "left-up" | "right-down";
+
+export interface ShowcaseItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  tags: string[];
+  images: ShowcaseMedia[];
+  stackVariant: StackVariant;
+  aspectRatio: string;
+  demoUrl?: string;
+  caseStudyUrl?: string;
+  statusLabel?: string;
+}
+
+export interface ExtraLiveApp {
   id: string;
   number: string;
   title: string;
   category: string;
-  audience: "client" | "app";
-  year: string;
-  summary: string;
-  outcome: string;
-  image?: string;
-  imageAlt?: string;
-  demoUrl?: string;
-  caseStudyUrl?: string;
-  statusLabel: string;
-  highlights: string[];
-}
-
-export interface ServicePillar {
-  number: string;
-  title: string;
   description: string;
-  deliverables: string[];
+  tags: string[];
+  demoUrl: string;
+  caseStudyUrl?: string;
 }
 
-export interface TimelineItem {
-  org: string;
-  period: string;
+export interface RecognitionItem {
+  title: string;
+  quote: string;
+  author: string;
   role: string;
-  detail: string;
+  initials: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export type ServiceState = "UP" | "COLD-STARTING" | "OFFLINE" | "NOT-CONFIGURED" | "CHECKING";
 
 export interface ServiceStatus {
   state: ServiceState;
-  /** Round-trip time in milliseconds, when a response was received. */
   latencyMs: number | null;
-  /** HTTP status code, when a response was received. */
   httpStatus: number | null;
   checkedAt: number | null;
 }
